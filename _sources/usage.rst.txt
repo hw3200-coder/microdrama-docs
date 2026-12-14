@@ -1,0 +1,88 @@
+Usage Guide
+===========
+
+Collect YouTube Comments
+------------------------
+
+.. code-block:: python
+
+   from microdrama_data.youtube import fetch_comments
+
+   data = fetch_comments(
+       video_id="YOUR_VIDEO_ID",
+       max_results=100
+   )
+
+   print(data)
+
+Text Cleaning
+-------------
+
+.. code-block:: python
+
+   from microdrama_data.cleaning import clean_text
+
+   text = "Great drama! https://example.com"
+
+   cleaned = clean_text(text)
+
+   print(cleaned)
+
+Language Detection
+------------------
+
+.. code-block:: python
+
+   from microdrama_data.cleaning import detect_language
+
+   language = detect_language(
+       "I really enjoyed watching this drama."
+   )
+
+   print(language)
+
+Comment Classification
+----------------------
+
+.. code-block:: python
+
+   from microdrama_data.classification import classify_comment
+
+   labels = classify_comment(
+       "I love this AI drama! Please release part 2!"
+   )
+
+   print(labels)
+
+The classifier supports multiple labels for each comment.
+
+Comments that do not match any predefined keyword pattern
+are assigned to the ``other`` category.
+
+Batch Processing
+----------------
+
+After collecting the required video metadata, run:
+
+.. code-block:: bash
+
+   uv run python scripts/collect_comments.py
+   uv run python scripts/clean_comments.py
+   uv run python scripts/classify_comments.py
+   uv run python scripts/summarize_comments.py
+   uv run python scripts/visualize_comments.py
+
+Jupyter Notebook Vignette
+-------------------------
+
+Launch JupyterLab:
+
+.. code-block:: bash
+
+   uv run jupyter lab
+
+Open ``notebooks/microdrama_vignette.ipynb``.
+
+The notebook demonstrates package functionality,
+dataset statistics, classification results, validation,
+and visualizations using local aggregate data files.

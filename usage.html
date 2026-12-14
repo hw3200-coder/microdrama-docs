@@ -1,0 +1,195 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usage Guide &mdash; microdrama-data 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Dataset Overview" href="dataset.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            microdrama-data
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#collect-youtube-comments">Collect YouTube Comments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#text-cleaning">Text Cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#language-detection">Language Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#comment-classification">Comment Classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#batch-processing">Batch Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#jupyter-notebook-vignette">Jupyter Notebook Vignette</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dataset.html">Dataset Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations and Future Work</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">microdrama-data</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Usage Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/usage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="usage-guide">
+<h1>Usage Guide<a class="headerlink" href="#usage-guide" title="Link to this heading"></a></h1>
+<section id="collect-youtube-comments">
+<h2>Collect YouTube Comments<a class="headerlink" href="#collect-youtube-comments" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">microdrama_data.youtube</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_comments</span>
+
+<span class="n">data</span> <span class="o">=</span> <span class="n">fetch_comments</span><span class="p">(</span>
+    <span class="n">video_id</span><span class="o">=</span><span class="s2">"YOUR_VIDEO_ID"</span><span class="p">,</span>
+    <span class="n">max_results</span><span class="o">=</span><span class="mi">100</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="text-cleaning">
+<h2>Text Cleaning<a class="headerlink" href="#text-cleaning" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">microdrama_data.cleaning</span><span class="w"> </span><span class="kn">import</span> <span class="n">clean_text</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"Great drama! https://example.com"</span>
+
+<span class="n">cleaned</span> <span class="o">=</span> <span class="n">clean_text</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">cleaned</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="language-detection">
+<h2>Language Detection<a class="headerlink" href="#language-detection" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">microdrama_data.cleaning</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_language</span>
+
+<span class="n">language</span> <span class="o">=</span> <span class="n">detect_language</span><span class="p">(</span>
+    <span class="s2">"I really enjoyed watching this drama."</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">language</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="comment-classification">
+<h2>Comment Classification<a class="headerlink" href="#comment-classification" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">microdrama_data.classification</span><span class="w"> </span><span class="kn">import</span> <span class="n">classify_comment</span>
+
+<span class="n">labels</span> <span class="o">=</span> <span class="n">classify_comment</span><span class="p">(</span>
+    <span class="s2">"I love this AI drama! Please release part 2!"</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The classifier supports multiple labels for each comment.</p>
+<p>Comments that do not match any predefined keyword pattern
+are assigned to the <code class="docutils literal notranslate"><span class="pre">other</span></code> category.</p>
+</section>
+<section id="batch-processing">
+<h2>Batch Processing<a class="headerlink" href="#batch-processing" title="Link to this heading"></a></h2>
+<p>After collecting the required video metadata, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/collect_comments.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/clean_comments.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/classify_comments.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/summarize_comments.py
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/visualize_comments.py
+</pre></div>
+</div>
+</section>
+<section id="jupyter-notebook-vignette">
+<h2>Jupyter Notebook Vignette<a class="headerlink" href="#jupyter-notebook-vignette" title="Link to this heading"></a></h2>
+<p>Launch JupyterLab:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>jupyter<span class="w"> </span>lab
+</pre></div>
+</div>
+<p>Open <code class="docutils literal notranslate"><span class="pre">notebooks/microdrama_vignette.ipynb</span></code>.</p>
+<p>The notebook demonstrates package functionality,
+dataset statistics, classification results, validation,
+and visualizations using local aggregate data files.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dataset.html" class="btn btn-neutral float-right" title="Dataset Overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Hongyun Wang.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

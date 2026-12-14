@@ -1,0 +1,38 @@
+Limitations and Future Work
+===========================
+
+Rule-Based Classification
+-------------------------
+
+Keyword-based classification cannot fully understand
+context, sarcasm, or negative expressions. Some comments
+may be incorrectly classified or remain unclassified.
+
+Viewing Behavior
+----------------
+
+YouTube comments reflect audiences' expressed opinions
+and viewing intentions, but they do not necessarily
+represent actual viewing behavior.
+
+Sampling Bias
+-------------
+
+Although the dataset contains 38,422 comments,
+the 15 selected YouTube channels may not represent
+the global audience of AI-generated micro-dramas.
+
+Language Detection
+------------------
+
+Automatic language detection may incorrectly identify
+short or multilingual comments.
+
+Future Work
+-----------
+
+* Expand data collection to additional platforms.
+* Improve classification using natural language processing.
+* Compare AI-generated and live-action micro-dramas.
+* Expand manual validation.
+* Combine comment analysis with survey research.

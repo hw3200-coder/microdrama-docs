@@ -1,0 +1,80 @@
+Dataset Overview
+================
+
+Data Source
+-----------
+
+Publicly accessible YouTube comments collected through
+the official YouTube Data API.
+
+Dataset Statistics
+------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 70 30
+
+   * - Metric
+     - Count
+   * - Selected YouTube channels
+     - 15
+   * - Video metadata records
+     - 1,037
+   * - Completed video comment collections
+     - 940
+   * - Failed video comment collections
+     - 0
+   * - Raw comments
+     - 38,422
+   * - Cleaned comments
+     - 38,356
+   * - English comments
+     - 24,573
+   * - Matched comments
+     - 7,982
+   * - Unmatched comments
+     - 16,591
+   * - Classification categories
+     - 14
+   * - Validation samples
+     - 150
+
+Classification Development
+--------------------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Metric
+     - V1
+     - V2
+   * - Categories
+     - 12
+     - 14
+   * - Matched comments
+     - 7,054
+     - 7,982
+   * - Keyword coverage
+     - 28.71%
+     - 32.48%
+
+Classification Validation
+-------------------------
+
+Ten comments were randomly sampled from each category,
+including the other category.
+
+AI-assisted preliminary assessments were followed by
+manual review and confirmation.
+
+The validation results provide a preliminary assessment
+of classification quality.
+
+Data Privacy
+------------
+
+API credentials and individual-level comment datasets
+are excluded from the public repository.
+
+The software license does not grant redistribution rights
+over third-party YouTube content.

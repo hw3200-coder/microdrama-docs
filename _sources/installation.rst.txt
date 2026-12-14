@@ -1,0 +1,40 @@
+Installation
+============
+
+Requirements
+------------
+
+* Python 3.13 or higher
+* uv package manager
+* YouTube Data API key for data collection
+
+Install Dependencies
+--------------------
+
+From the project root, run:
+
+.. code-block:: bash
+
+   uv sync
+
+API Configuration
+-----------------
+
+Set your YouTube Data API key as an environment variable:
+
+.. code-block:: bash
+
+   export YOUTUBE_API_KEY="your_api_key"
+
+An API key is required only when collecting new YouTube data.
+
+Text cleaning, language detection, classification, unit tests,
+and the precomputed notebook demonstration do not require
+an API key.
+
+Running Tests
+-------------
+
+.. code-block:: bash
+
+   uv run pytest -v

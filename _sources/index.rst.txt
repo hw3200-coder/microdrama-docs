@@ -1,0 +1,29 @@
+AI Micro-Drama Audience Feedback Collector
+=========================================
+
+Welcome to the documentation for microdrama-data.
+
+Version: 0.1.0
+
+Author: Hongyun Wang, Columbia University
+
+microdrama-data is a Python package for collecting,
+cleaning, classifying, and analyzing YouTube audience
+feedback on AI-generated micro-dramas.
+
+.. toctree::
+   :maxdepth: 2
+   :caption: User Guide
+
+   installation
+   usage
+   dataset
+   api
+   limitations
+
+Indices and Tables
+==================
+
+* :ref:`genindex`
+* :ref:`modindex`
+* :ref:`search`
